@@ -137,84 +137,210 @@ export default function Home() {
   }, []);
 
   return (
-    <div style={{ padding: 40 }}>
-      <h1>Shared TBR + Watchlist</h1>
+    <div
+      style={{
+        padding: 40,
+        fontFamily: "sans-serif",
+        background: "#1a1a1a", // dark background for the page
+        color: "#e0e0e0", // light text
+        minHeight: "100vh",
+      }}
+    >
+      <h1 style={{ fontSize: "28px", marginBottom: "30px" }}>
+        Shared TBR + Watchlist
+      </h1>
 
-      {/* Books Section */}
-      <section style={{ marginBottom: 40 }}>
-        <h2>Books To Read</h2>
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Add a book..."
-        />
-        <button onClick={addBook} disabled={loading}>
-          {loading ? "Loading..." : "Add"}
-        </button>
-
-        {books.length > 0 && (
-          <>
-            <ul>
-              {books.map((b) => (
-                <li key={b.id}>
-                  <input
-                    type="checkbox"
-                    checked={selectedBooks.includes(b.id)}
-                    onChange={() => toggleSelectBook(b.id)}
-                  />{" "}
-                  {b.title}
-                </li>
-              ))}
-            </ul>
+      <div
+        style={{
+          display: "flex",
+          gap: "40px",
+          flexWrap: "wrap",
+        }}
+      >
+        {/* Books Section */}
+        <section
+          style={{
+            flex: 1,
+            minWidth: "300px",
+            background: "#2a2a2a", // dark card background
+            padding: "20px",
+            borderRadius: "10px",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+          }}
+        >
+          <h2 style={{ fontSize: "20px", marginBottom: "15px" }}>
+            Books To Read
+          </h2>
+          <div style={{ display: "flex", gap: "10px", marginBottom: "15px" }}>
+            <input
+              style={{
+                flex: 1,
+                padding: "8px 12px",
+                borderRadius: "6px",
+                border: "1px solid #555",
+                backgroundColor: "#1a1a1a",
+                color: "#e0e0e0",
+              }}
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Add a book..."
+            />
             <button
-              onClick={deleteSelectedBooks}
-              disabled={selectedBooks.length === 0 || loading}
+              onClick={addBook}
+              disabled={loading}
+              style={{
+                padding: "8px 16px",
+                borderRadius: "6px",
+                border: "none",
+                backgroundColor: "#4f46e5",
+                color: "#fff",
+                cursor: "pointer",
+                fontWeight: 500,
+              }}
             >
-              {loading
-                ? "Processing..."
-                : `Delete Selected (${selectedBooks.length})`}
+              {loading ? "Loading..." : "Add"}
             </button>
-          </>
-        )}
-      </section>
+          </div>
 
-      {/* Watchlist Section */}
-      <section>
-        <h2>Watch Later</h2>
-        <input
-          value={watchTitle}
-          onChange={(e) => setWatchTitle(e.target.value)}
-          placeholder="Add a show or movie..."
-        />
-        <button onClick={addWatchItem} disabled={loading}>
-          {loading ? "Loading..." : "Add"}
-        </button>
+          {books.length > 0 && (
+            <>
+              <ul
+                style={{ listStyle: "none", padding: 0, marginBottom: "15px" }}
+              >
+                {books.map((b) => (
+                  <li
+                    key={b.id}
+                    style={{
+                      padding: "8px 0",
+                      borderBottom: "1px solid #444",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "10px",
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedBooks.includes(b.id)}
+                      onChange={() => toggleSelectBook(b.id)}
+                    />
+                    <span>{b.title}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={deleteSelectedBooks}
+                disabled={selectedBooks.length === 0 || loading}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: "6px",
+                  border: "none",
+                  backgroundColor: "#ef4444",
+                  color: "#fff",
+                  cursor: selectedBooks.length > 0 ? "pointer" : "not-allowed",
+                  fontWeight: 500,
+                  fontSize: "14px",
+                }}
+              >
+                {loading
+                  ? "Processing..."
+                  : `Delete Selected (${selectedBooks.length})`}
+              </button>
+            </>
+          )}
+        </section>
 
-        {watchlist.length > 0 && (
-          <>
-            <ul>
-              {watchlist.map((w) => (
-                <li key={w.id}>
-                  <input
-                    type="checkbox"
-                    checked={selectedWatch.includes(w.id)}
-                    onChange={() => toggleSelectWatch(w.id)}
-                  />{" "}
-                  {w.title}
-                </li>
-              ))}
-            </ul>
+        {/* Watchlist Section */}
+        <section
+          style={{
+            flex: 1,
+            minWidth: "300px",
+            background: "#2a2a2a",
+            padding: "20px",
+            borderRadius: "10px",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.3)",
+          }}
+        >
+          <h2 style={{ fontSize: "20px", marginBottom: "15px" }}>
+            Watch Later
+          </h2>
+          <div style={{ display: "flex", gap: "10px", marginBottom: "15px" }}>
+            <input
+              style={{
+                flex: 1,
+                padding: "8px 12px",
+                borderRadius: "6px",
+                border: "1px solid #555",
+                backgroundColor: "#1a1a1a",
+                color: "#e0e0e0",
+              }}
+              value={watchTitle}
+              onChange={(e) => setWatchTitle(e.target.value)}
+              placeholder="Add a show or movie..."
+            />
             <button
-              onClick={deleteSelectedWatch}
-              disabled={selectedWatch.length === 0 || loading}
+              onClick={addWatchItem}
+              disabled={loading}
+              style={{
+                padding: "8px 16px",
+                borderRadius: "6px",
+                border: "none",
+                backgroundColor: "#4f46e5",
+                color: "#fff",
+                cursor: "pointer",
+                fontWeight: 500,
+              }}
             >
-              {loading
-                ? "Processing..."
-                : `Delete Selected (${selectedWatch.length})`}
+              {loading ? "Loading..." : "Add"}
             </button>
-          </>
-        )}
-      </section>
+          </div>
+
+          {watchlist.length > 0 && (
+            <>
+              <ul
+                style={{ listStyle: "none", padding: 0, marginBottom: "15px" }}
+              >
+                {watchlist.map((w) => (
+                  <li
+                    key={w.id}
+                    style={{
+                      padding: "8px 0",
+                      borderBottom: "1px solid #444",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "10px",
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedWatch.includes(w.id)}
+                      onChange={() => toggleSelectWatch(w.id)}
+                    />
+                    <span>{w.title}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                onClick={deleteSelectedWatch}
+                disabled={selectedWatch.length === 0 || loading}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: "6px",
+                  border: "none",
+                  backgroundColor: "#ef4444",
+                  color: "#fff",
+                  cursor: selectedWatch.length > 0 ? "pointer" : "not-allowed",
+                  fontWeight: 500,
+                  fontSize: "14px",
+                }}
+              >
+                {loading
+                  ? "Processing..."
+                  : `Delete Selected (${selectedWatch.length})`}
+              </button>
+            </>
+          )}
+        </section>
+      </div>
     </div>
   );
 }
