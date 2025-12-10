@@ -2,16 +2,19 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 
+type Book = {
+  id: number;
+  title: string;
+  created_at: string;
+};
+
 export default function Home() {
-  const [books, setBooks] = useState([]);
+  const [books, setBooks] = useState<Book[]>([]);
   const [title, setTitle] = useState("");
 
   async function loadBooks() {
-    const { data } = await supabase
-      .from("books")
-      .select("*")
-      .order("created_at");
-    setBooks(data);
+    const { data } = await supabase.from("books").select("*").returns<Book[]>();
+    setBooks(data ?? []);
   }
 
   async function addBook() {
@@ -22,7 +25,10 @@ export default function Home() {
   }
 
   useEffect(() => {
-    loadBooks();
+    async function fetchBooks() {
+      await loadBooks();
+    }
+    fetchBooks();
   }, []);
 
   return (
